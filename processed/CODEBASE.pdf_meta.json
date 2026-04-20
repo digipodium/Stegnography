@@ -1,0 +1,8 @@
+{
+    "original_filename": "CODEBASE.pdf",
+    "encrypted_binary_path": "processed\\encrypted_CODEBASE.pdf.bin",
+    "key": "25019524f1ec650a77e27eb806b2b519b4ec3c1b21d60b1ac1fc23708159e612",
+    "iv": "19728ea73c13e5e0f0336531c365f075",
+    "binary_length": 1993600,
+    "stego_image_path": "processed\\stego_WORDPRESS_36_x_60_in.png"
+}

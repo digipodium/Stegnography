@@ -1,0 +1,8 @@
+{
+    "original_filename": "one_page_document.pdf",
+    "encrypted_binary_path": "processed\\encrypted_one_page_document.pdf.bin",
+    "key": "90449f0a055f9f2aab0f8885fed898e507a7ade146a9b6dfdd4f0bf85e571aa5",
+    "iv": "1ed30d871434dc5a4eb7cf16c37f43ff",
+    "binary_length": 86400,
+    "stego_image_path": "processed\\stego_FINAL_YEAR_TRAINING_INTERNSHIP_2025_1.png"
+}

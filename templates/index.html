@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Steganography</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Secure Steganography</h1>
+
+        <div class="nav-tabs">
+            <a href="/" class="active">Hide Data</a>
+            <a href="/extract-page">Extract Data</a>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Download Section -->
+        {% if stego_filename %}
+        <div class="result-card">
+            <h3>Process Complete!</h3>
+            <p>Your data has been securely hidden.</p>
+            <a href="{{ url_for('download_file', filename=stego_filename) }}" class="btn"
+                style="background:var(--success);">Download Stego Image</a>
+        </div>
+        {% elif recovered_filename %}
+        <div class="result-card">
+            <h3>Recovery Complete!</h3>
+            <p>Your secret file has been restored.</p>
+            <a href="{{ url_for('download_file', filename=recovered_filename) }}" class="btn"
+                style="background:var(--success);">Download Secret File</a>
+        </div>
+        {% else %}
+
+        <!-- Hide Data Form -->
+        <form action="/upload" method="post" enctype="multipart/form-data" class="upload-form" id="hideForm">
+            <div class="form-group">
+                <label for="cover_image">1. Select Cover Image (PNG):</label>
+                <input type="file" name="cover_image" id="cover_image" accept=".png" required>
+            </div>
+
+            <div class="form-group">
+                <label for="secret_file">2. Select Secret File (PDF/TXT):</label>
+                <input type="file" name="secret_file" id="secret_file" accept=".pdf, .txt" required>
+            </div>
+
+            <input type="hidden" name="admin_key" id="hidden_admin_key">
+
+            <!-- Button type set to button to prevent default submit before prompt -->
+            <button type="button" class="btn" onclick="submitWithAdminAuth()">🚀 Hide Data Securely</button>
+        </form>
+
+        <script>
+            function submitWithAdminAuth() {
+                const form = document.getElementById('hideForm');
+                const cover = document.getElementById('cover_image').value;
+                const secret = document.getElementById('secret_file').value;
+
+                if (!cover || !secret) {
+                    alert("Please select both files first.");
+                    return;
+                }
+
+                const key = prompt("⚠️ ADMIN AUTHENTICATION REQUIRED: \n\nPlease enter the Admin Key:");
+                if (key) {
+                    document.getElementById('hidden_admin_key').value = key;
+                    form.submit();
+                }
+            }
+        </script>
+        {% endif %}
+    </div>
+</body>
+
+</html>
