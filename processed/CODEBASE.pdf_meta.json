@@ -2,7 +2,7 @@
     "original_filename": "CODEBASE.pdf",
     "encrypted_binary_path": "processed\\encrypted_CODEBASE.pdf.bin",
     "key": "25019524f1ec650a77e27eb806b2b519b4ec3c1b21d60b1ac1fc23708159e612",
-    "iv": "1975956cddc585fb133b8b25e643b5d2",
+    "iv": "2f0516a9436e2c31486b92c5db4f7459",
     "binary_length": 1993600,
     "stego_image_path": "processed\\stego_spawn-superhero-5120x5538-26133_11zon.png"
 }
