@@ -1,0 +1,7 @@
+{
+    "original_filename": "HELLO_WORLD.pdf",
+    "encrypted_binary_path": "processed\\encrypted_HELLO_WORLD.pdf.bin",
+    "key": "25019524f1ec650a77e27eb806b2b519b4ec3c1b21d60b1ac1fc23708159e612",
+    "iv": "5948361113c560e9dadda9ce131f3b84",
+    "binary_length": 5940480
+}
